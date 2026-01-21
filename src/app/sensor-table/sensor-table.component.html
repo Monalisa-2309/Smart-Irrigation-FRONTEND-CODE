@@ -1,0 +1,51 @@
+<div class="card">
+  <h3>
+    All Sensor Data
+    <button class="export-btn" (click)="exportCSV()">Export CSV</button>
+  </h3>
+  
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Temp (°C)</th>
+          <th>Humidity (%)</th>
+          <th>Soil Moisture (%)</th>
+          <th>Relay</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="data.length === 0" class="loading-row">
+          <td colspan="6">Loading sensor data...</td>
+        </tr>
+        <tr *ngFor="let item of data">
+          <td>{{ item.id }}</td>
+          <td>{{ item.temperature }}</td>
+          <td>{{ item.humidity }}</td>
+          <td>{{ item.soilMoisture }}</td>
+          <td [class]="item.relayState ? 'relay-on' : 'relay-off'">
+            {{ item.relayState ? 'ON' : 'OFF' }}
+          </td>
+          <td>{{ item.timestamp | date:'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="pagination" *ngIf="data.length > 0">
+    <div class="page-info">
+      Showing {{ data.length }} records
+    </div>
+    <div class="page-controls">
+      <button class="page-btn" (click)="previousPage()" [disabled]="page === 0">
+        Previous
+      </button>
+      <span class="page-number">Page {{ page + 1 }}</span>
+      <button class="page-btn" (click)="nextPage()">
+        Next
+      </button>
+    </div>
+  </div>
+</div>

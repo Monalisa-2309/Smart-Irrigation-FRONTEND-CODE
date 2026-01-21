@@ -1,0 +1,8 @@
+<div class="card" *ngIf="latest">
+  <h3>Latest Sensor Data</h3>
+  <p>Temperature: {{ latest.temperature }} °C</p>
+  <p>Humidity: {{ latest.humidity }} %</p>
+  <p>Soil Moisture: {{ latest.soilMoisture }} %</p>
+  <p>Relay State: {{ latest.relayState ? 'ON' : 'OFF' }}</p>
+  <p>Timestamp: {{ latest.timestamp }}</p>
+</div>

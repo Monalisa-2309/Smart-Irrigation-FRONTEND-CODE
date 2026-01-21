@@ -1,0 +1,78 @@
+<!-- 🌟 Dashboard Navbar -->
+<nav class="navbar">
+  <h2>IoT Sensor Dashboard</h2>
+  <ul class="nav-links">
+    <li><a href="#post-data">Post Data</a></li>
+    <li><a href="#current-status">Current Status</a></li>
+    <li><a href="#visualization">Trends</a></li>
+    <li><a href="#historical-data">History</a></li>
+  </ul>
+</nav>
+
+<!-- 🌿 Dashboard Content -->
+<div class="dashboard-grid">
+
+  <!-- 📝 Post Data Section -->
+  <section id="post-data" class="card control-section">
+    <h3>Post Sensor Data</h3>
+    <app-sensor-form></app-sensor-form>
+  </section>
+
+  <!-- 📊 Current Status Section -->
+  <section id="current-status" class="card status-section" *ngIf="latest">
+    <h3>Current Sensor Status</h3>
+    <div class="sensor-grid">
+      <div class="sensor-item temp">
+        <span class="icon">🌡️</span>
+        <div class="data">
+          <span class="label">Temperature</span>
+          <strong class="value">{{ latest.temperature | number:'1.1-1' }} °C</strong>
+        </div>
+      </div>
+      <div class="sensor-item humi">
+        <span class="icon">💧</span>
+        <div class="data">
+          <span class="label">Humidity</span>
+          <strong class="value">{{ latest.humidity | number:'1.0-0' }} %</strong>
+        </div>
+      </div>
+      <div class="sensor-item soil">
+        <span class="icon">🌱</span>
+        <div class="data">
+          <span class="label">Soil Moisture</span>
+          <strong class="value">{{ latest.soilMoisture | number:'1.0-0' }} %</strong>
+        </div>
+      </div>
+      <div class="sensor-item relay" [ngClass]="{'on': latest.relayState, 'off': !latest.relayState}">
+        <span class="icon">⚡</span>
+        <div class="data">
+          <span class="label">Relay State</span>
+          <strong class="value">{{ latest.relayState ? 'ON' : 'OFF' }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="last-updated">
+      <span>🕒 Last Updated: </span>
+      <small>{{ latest.timestamp | date:'mediumTime' }} on {{ latest.timestamp | date:'shortDate' }}</small>
+    </div>
+  </section>
+
+  <!-- 📈 Visualization Section -->
+  <section id="visualization" class="card visualization-section">
+    <h3>Sensor Data Trends</h3>
+    <div class="chart-container">
+      <canvas baseChart 
+              [data]="lineChartData" 
+              [options]="lineChartOptions" 
+              chartType="line">
+      </canvas>
+    </div>
+  </section>
+
+  <!-- 🗃️ Historical Data Section -->
+  <section id="historical-data" class="card data-section">
+    <h3>Historical Data</h3>
+    <app-sensor-table></app-sensor-table>
+  </section>
+
+</div>

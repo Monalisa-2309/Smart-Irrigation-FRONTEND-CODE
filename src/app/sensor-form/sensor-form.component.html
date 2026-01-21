@@ -1,0 +1,91 @@
+<form (ngSubmit)="submit()" class="sensor-form">
+
+  <!-- Temperature -->
+  <div class="form-group">
+    <label for="temperature">Temperature (°C)</label>
+    <div class="input-wrapper">
+      <i class="icon temp-icon">🌡️</i>
+      <input
+        type="number"
+        id="temperature"
+        [(ngModel)]="sensor.temperature"
+        name="temperature"
+        required
+        placeholder="e.g., 25.5"
+        step="0.1"
+        min="-50"
+        max="150"
+      />
+    </div>
+  </div>
+
+  <!-- Humidity -->
+  <div class="form-group">
+    <label for="humidity">Humidity (%)</label>
+    <div class="input-wrapper">
+      <i class="icon humi-icon">💧</i>
+      <input
+        type="number"
+        id="humidity"
+        [(ngModel)]="sensor.humidity"
+        name="humidity"
+        required
+        placeholder="e.g., 60"
+        step="0.1"
+        min="0"
+        max="100"
+      />
+    </div>
+  </div>
+
+  <!-- Soil Moisture -->
+  <div class="form-group">
+    <label for="soilMoisture">Soil Moisture (%)</label>
+    <div class="input-wrapper">
+      <i class="icon soil-icon">🌱</i>
+      <input
+        type="number"
+        id="soilMoisture"
+        [(ngModel)]="sensor.soilMoisture"
+        name="soilMoisture"
+        required
+        placeholder="e.g., 45"
+        step="0.1"
+        min="0"
+        max="100"
+      />
+    </div>
+  </div>
+
+  <!-- Relay Checkbox -->
+  <div class="checkbox-group">
+    <input
+      type="checkbox"
+      id="relayState"
+      [(ngModel)]="sensor.relayState"
+      name="relayState"
+      class="custom-checkbox"
+    />
+    <label for="relayState">
+      Relay Status:
+      <span
+        class="status-indicator"
+        [ngClass]="{'on': sensor.relayState, 'off': !sensor.relayState}"
+      >
+        {{ sensor.relayState ? 'ON' : 'OFF' }}
+      </span>
+    </label>
+  </div>
+
+  <!-- Submit Button -->
+  <button type="submit" class="submit-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.5.5 0 0 1-.923.038l-2.61-5.188-5.188-2.61a.5.5 0 0 1 .038-.923l14.547-5.82a.5.5 0 0 1 .54.11L16 .498l-.146-.352Z"/>
+    </svg>
+    Post Data
+  </button>
+
+</form>
+
+<!-- Message -->
+<div [class]="getMessageClass()">{{ message }}</div>

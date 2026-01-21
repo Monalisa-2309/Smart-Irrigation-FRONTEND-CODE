@@ -1,0 +1,401 @@
+/* Sensor Table Component Styles */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f7;
+  margin: 2rem auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+  margin: 0 0 1.5rem 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f8f9fa;
+}
+
+/* Export Button */
+.export-btn {
+  background: linear-gradient(135deg, #27ae60, #219a52);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.export-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+  background: linear-gradient(135deg, #219a52, #27ae60);
+}
+
+.export-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(39, 174, 96, 0.4);
+}
+
+.export-btn::before {
+  content: '📥';
+  font-size: 1rem;
+}
+
+/* Table Styles */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #eef2f7;
+  margin-top: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 600px;
+}
+
+/* Table Header */
+thead {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+}
+
+thead th {
+  padding: 1rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+thead th:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+thead th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Table Body */
+tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+tbody td {
+  padding: 1rem 0.75rem;
+  color: #2c3e50;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+/* Column-specific styling */
+td:nth-child(1), th:nth-child(1) { /* ID */
+  width: 80px;
+  text-align: center;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+td:nth-child(2), th:nth-child(2) { /* Temperature */
+  width: 100px;
+  text-align: center;
+  font-weight: 600;
+  color: #e74c3c;
+}
+
+td:nth-child(3), th:nth-child(3) { /* Humidity */
+  width: 100px;
+  text-align: center;
+  font-weight: 600;
+  color: #3498db;
+}
+
+td:nth-child(4), th:nth-child(4) { /* Soil Moisture */
+  width: 120px;
+  text-align: center;
+  font-weight: 600;
+  color: #27ae60;
+}
+
+td:nth-child(5), th:nth-child(5) { /* Relay State */
+  width: 80px;
+  text-align: center;
+}
+
+td:nth-child(6), th:nth-child(6) { /* Timestamp */
+  width: 200px;
+  color: #95a5a6;
+  font-size: 0.85rem;
+}
+
+/* Relay State Badges */
+td:nth-child(5) {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+td:nth-child(5):contains('ON') {
+  color: #27ae60;
+  background: rgba(39, 174, 96, 0.1);
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 0.125rem 0;
+}
+
+td:nth-child(5):contains('OFF') {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 0.125rem 0;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #95a5a6;
+}
+
+.empty-state::before {
+  content: '📊';
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Loading State */
+.loading-row {
+  text-align: center;
+  padding: 2rem;
+  color: #95a5a6;
+}
+
+.loading-row::after {
+  content: 'Loading data...';
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Pagination Styles */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid #f1f3f4;
+}
+
+.page-info {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.page-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.page-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e0e0e0;
+  background: white;
+  color: #3498db;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.page-btn:disabled {
+  color: #bdc3c7;
+  cursor: not-allowed;
+  background: #f8f9fa;
+}
+
+.page-btn.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .card {
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .card h3 {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .export-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+  
+  .table-container {
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+  
+  thead th {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  tbody td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+  
+  .pagination {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .page-controls {
+    justify-content: center;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  
+  .card h3 {
+    color: #e2e8f0;
+    border-bottom-color: #4a5568;
+  }
+  
+  table {
+    background: #2d3748;
+  }
+  
+  thead {
+    background: linear-gradient(135deg, #2c5282, #3182ce);
+  }
+  
+  tbody tr {
+    border-bottom-color: #4a5568;
+  }
+  
+  tbody tr:hover {
+    background: #4a5568;
+  }
+  
+  tbody td {
+    color: #e2e8f0;
+    border-bottom-color: #4a5568;
+  }
+  
+  td:nth-child(1) {
+    color: #a0aec0;
+  }
+  
+  td:nth-child(6) {
+    color: #a0aec0;
+  }
+  
+  .page-btn {
+    background: #4a5568;
+    border-color: #718096;
+    color: #e2e8f0;
+  }
+  
+  .page-btn:hover:not(:disabled) {
+    background: #3182ce;
+    border-color: #3182ce;
+  }
+  
+  .empty-state {
+    color: #a0aec0;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid #2c3e50;
+  }
+  
+  thead {
+    background: #2c3e50;
+  }
+  
+  tbody tr:hover {
+    background: #ecf0f1;
+    border: 1px solid #2c3e50;
+  }
+  
+  .export-btn {
+    border: 2px solid #27ae60;
+  }
+}
